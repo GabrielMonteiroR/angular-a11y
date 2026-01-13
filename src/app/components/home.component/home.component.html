@@ -1,1 +1,23 @@
 <p>home.component works!</p>
+
+<!--NOTIFICAR SCREENREADER-->
+<button style="background-color: green; padding: 20px;" (click)="notifyScreenReader('As alterações foram salvas com sucesso!')">SALVAR</button>
+
+<!--ATUALIZAR VALOR E NOTIFICAR SCREEREADER PARA VALORES VARIAVEIS-->
+<div class="status-container">
+    <input type="text" aria-label="Atualize o status do sistema" (input)="updateStatus($event.target.value)" placeholder="Atualize o status do sistema" />
+   Status do sistema: <span aria-live="polite" class="status-message">{{ statusSignal() }}</span>
+</div>
+
+<section>
+  <h2>Gerenciar Tarefas</h2>
+  
+  <button #btnOpen (click)="openModal($event.target)">
+    Excluir minha conta
+  </button>
+
+  @if (isModalOpen()) {
+    <app-modal (close)="closeModal()" />
+  }
+</section>
+
